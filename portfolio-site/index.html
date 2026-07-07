@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anto Larkin — Software Developer</title>
+<meta name="description" content="Anto Larkin — Software Developer & Full Stack Developer. Real-time computer vision, applied ML, and IoT projects, including a published sign language detection system.">
+
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+
+<meta property="og:title" content="Anto Larkin — Software Developer">
+<meta property="og:description" content="Building systems that see, sense, and respond. Full-stack development, computer vision, and applied ML projects.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anto Larkin — Software Developer">
+<meta name="twitter:description" content="Building systems that see, sense, and respond.">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F1A;
+    --panel:#121A2B;
+    --panel-2:#1A2438;
+    --border:rgba(232,236,244,0.09);
+    --text:#E8ECF4;
+    --muted:#8792AC;
+    --cyan:#52E3D9;
+    --cyan-dim:rgba(82,227,217,0.14);
+    --amber:#F2B33D;
+    --amber-dim:rgba(242,179,61,0.14);
+    --display:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+    --maxw:1120px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(232,236,244,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,236,244,0.025) 1px, transparent 1px);
+    background-size:48px 48px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  img,svg{display:block; max-width:100%;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+    position:relative;
+    z-index:1;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(11,15,26,0.78);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:var(--mono);
+    font-size:15px;
+    letter-spacing:0.02em;
+    color:var(--text);
+  }
+  .nav-mark span{color:var(--cyan);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.03em;
+  }
+  .nav-links a{
+    color:var(--muted);
+    transition:color 0.2s ease;
+  }
+  .nav-links a:hover{color:var(--cyan);}
+  .nav-cta{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:9px 16px;
+    border:1px solid var(--cyan);
+    border-radius:3px;
+    color:var(--cyan);
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .nav-cta:hover{background:var(--cyan); color:#0B0F1A;}
+  .nav-toggle{display:none;}
+
+  @media (max-width:760px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  section.hero{
+    padding:88px 0 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:48px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--amber);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:8px; height:8px;
+    background:var(--amber);
+    border-radius:50%;
+    box-shadow:0 0 0 4px var(--amber-dim);
+  }
+  h1.hero-title{
+    font-family:var(--display);
+    font-size:clamp(2.4rem, 4.6vw, 3.6rem);
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin-bottom:22px;
+  }
+  h1.hero-title em{
+    font-style:normal;
+    color:var(--cyan);
+  }
+  p.hero-sub{
+    font-size:17px;
+    color:var(--muted);
+    max-width:52ch;
+    margin-bottom:32px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13.5px;
+    padding:13px 22px;
+    border-radius:3px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:all 0.2s ease;
+  }
+  .btn-primary{
+    background:var(--cyan);
+    color:#0B0F1A;
+    font-weight:500;
+  }
+  .btn-primary:hover{background:#7CEEE5;}
+  .btn-ghost{
+    border:1px solid var(--border);
+    color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  /* Signature hero graphic: landmark / gesture-node network */
+  .hero-graphic{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-graphic svg{width:100%; height:auto; max-width:420px;}
+  .landmark-node{
+    fill:var(--cyan);
+    animation:pulse-node 3.2s ease-in-out infinite;
+  }
+  .landmark-node.amber{fill:var(--amber); animation-delay:0.6s;}
+  .landmark-edge{
+    stroke:var(--cyan);
+    stroke-width:1.1;
+    opacity:0.35;
+    stroke-dasharray:220;
+    stroke-dashoffset:220;
+    animation:draw-edge 1.8s ease forwards;
+  }
+  @keyframes draw-edge{ to{ stroke-dashoffset:0; } }
+  @keyframes pulse-node{
+    0%,100%{ opacity:1; r:3.2; }
+    50%{ opacity:0.55; r:4.4; }
+  }
+  .hero-caption{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--muted);
+    text-align:center;
+    margin-top:14px;
+    letter-spacing:0.03em;
+  }
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; text-align:left;}
+    .hero-graphic{order:-1; margin-bottom:8px; max-width:280px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .landmark-node, .landmark-edge{animation:none !important; stroke-dashoffset:0; opacity:0.7;}
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:44px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:18px;
+  }
+  .section-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--amber);
+  }
+  h2.section-title{
+    font-family:var(--display);
+    font-size:1.9rem;
+    font-weight:600;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-body{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+  }
+  .about-body p{color:var(--muted); font-size:16px; margin-bottom:16px;}
+  .about-body strong{color:var(--text); font-weight:500;}
+  .stat-strip{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .stat-cell{
+    background:var(--panel);
+    padding:22px 20px;
+  }
+  .stat-cell .num{
+    font-family:var(--mono);
+    font-size:1.7rem;
+    color:var(--cyan);
+    display:block;
+  }
+  .stat-cell .label{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+
+  @media (max-width:760px){
+    .about-body{grid-template-columns:1fr;}
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-card{
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:var(--panel);
+    padding:32px;
+    margin-bottom:24px;
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:28px;
+  }
+  .project-motif{
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:4px;
+    background:var(--panel-2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .project-motif svg{width:60%;}
+  .project-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:8px;
+  }
+  h3.project-title{
+    font-family:var(--display);
+    font-size:1.25rem;
+    font-weight:600;
+  }
+  .project-badge{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--amber);
+    border:1px solid var(--amber-dim);
+    background:var(--amber-dim);
+    padding:4px 10px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .project-stack{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--cyan);
+    margin-bottom:14px;
+    letter-spacing:0.01em;
+  }
+  .project-desc{
+    color:var(--muted);
+    font-size:14.5px;
+    margin-bottom:18px;
+  }
+  .project-stats{
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .project-stats div{font-family:var(--mono); font-size:12.5px; color:var(--text);}
+  .project-stats span{display:block; color:var(--muted); font-size:11px; margin-top:2px;}
+
+  @media (max-width:700px){
+    .project-card{grid-template-columns:1fr;}
+    .project-motif{width:72px; aspect-ratio:auto; height:72px;}
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:28px;
+  }
+  .skill-group h4{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--amber);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tag{
+    font-family:var(--mono);
+    font-size:12.5px;
+    padding:6px 12px;
+    border:1px solid var(--border);
+    border-radius:3px;
+    color:var(--text);
+    background:var(--panel);
+  }
+
+  @media (max-width:700px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- EXPERIENCE / CERTS / EDU ---------- */
+  .exp-item{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:28px;
+    padding-bottom:28px;
+    margin-bottom:28px;
+    border-bottom:1px solid var(--border);
+  }
+  .exp-item:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
+  .exp-meta{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .exp-role{
+    font-family:var(--display);
+    font-size:1.05rem;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:10px;
+  }
+  .exp-list{
+    color:var(--muted);
+    font-size:14.5px;
+    padding-left:18px;
+  }
+  .exp-list li{margin-bottom:6px;}
+
+  @media (max-width:700px){
+    .exp-item{grid-template-columns:1fr; gap:8px;}
+  }
+
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+  }
+  .cert-card{
+    border:1px solid var(--border);
+    background:var(--panel);
+    border-radius:4px;
+    padding:20px;
+  }
+  .cert-card .cert-icon{color:var(--cyan); margin-bottom:12px;}
+  .cert-card h4{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14.5px;
+    margin-bottom:6px;
+  }
+  .cert-card p{
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .cert-card a{color:var(--cyan); border-bottom:1px dotted var(--cyan);}
+
+  @media (max-width:760px){
+    .cert-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    padding:80px 0 60px;
+    border-top:1px solid var(--border);
+    text-align:center;
+  }
+  footer h2{
+    font-family:var(--display);
+    font-size:clamp(1.8rem, 3.6vw, 2.6rem);
+    font-weight:600;
+    margin-bottom:16px;
+  }
+  footer p.sub{
+    color:var(--muted);
+    margin-bottom:34px;
+  }
+  .contact-row{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:44px;
+  }
+  .footer-meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <div class="nav-mark">A<span>.</span>LARKIN</div>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Available for full-time roles</div>
+      <h1 class="hero-title">Building systems that <em>see</em>, sense, and respond.</h1>
+      <p class="hero-sub">Software developer and 2026 Computer Science graduate focused on full-stack applications, computer vision, and applied machine learning — from a real-time sign language interpreter to IoT-driven irrigation control.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">See the work →</a>
+        <a class="btn btn-ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="hero-graphic">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line class="landmark-edge" x1="120" y1="290" x2="150" y2="210" style="animation-delay:0.05s"/>
+        <line class="landmark-edge" x1="150" y1="210" x2="170" y2="130" style="animation-delay:0.15s"/>
+        <line class="landmark-edge" x1="170" y1="130" x2="185" y2="70" style="animation-delay:0.25s"/>
+        <line class="landmark-edge" x1="150" y1="210" x2="210" y2="150" style="animation-delay:0.2s"/>
+        <line class="landmark-edge" x1="210" y1="150" x2="225" y2="80" style="animation-delay:0.3s"/>
+        <line class="landmark-edge" x1="150" y1="210" x2="245" y2="165" style="animation-delay:0.25s"/>
+        <line class="landmark-edge" x1="245" y1="165" x2="265" y2="100" style="animation-delay:0.35s"/>
+        <line class="landmark-edge" x1="150" y1="210" x2="270" y2="195" style="animation-delay:0.3s"/>
+        <line class="landmark-edge" x1="270" y1="195" x2="295" y2="145" style="animation-delay:0.4s"/>
+        <line class="landmark-edge" x1="120" y1="290" x2="270" y2="195" style="animation-delay:0.4s"/>
+        <line class="landmark-edge" x1="120" y1="290" x2="90" y2="240" style="animation-delay:0.1s"/>
+
+        <circle class="landmark-node" cx="120" cy="290" r="4"/>
+        <circle class="landmark-node" cx="90" cy="240" r="3"/>
+        <circle class="landmark-node amber" cx="150" cy="210" r="4.5"/>
+        <circle class="landmark-node" cx="170" cy="130" r="3.4"/>
+        <circle class="landmark-node" cx="185" cy="70" r="3"/>
+        <circle class="landmark-node" cx="210" cy="150" r="3.4"/>
+        <circle class="landmark-node" cx="225" cy="80" r="3"/>
+        <circle class="landmark-node amber" cx="245" cy="165" r="3.4"/>
+        <circle class="landmark-node" cx="265" cy="100" r="3"/>
+        <circle class="landmark-node" cx="270" cy="195" r="3.4"/>
+        <circle class="landmark-node" cx="295" cy="145" r="3"/>
+      </svg>
+      <div class="hero-caption">21-point hand landmark tracking — the model behind the sign language project</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+    </div>
+    <div class="about-body">
+      <div>
+        <p>I'm a Computer Science graduate (B.Tech, 2026) from Karunya Institute of Technology and Sciences, with hands-on experience across <strong>full-stack development</strong>, <strong>computer vision</strong>, and <strong>embedded systems</strong>.</p>
+        <p>My final year project — a real-time sign language interpreter — grew out of wanting to build something with genuine accessibility impact, and went on to be published at the IJARBEST International Conference. Alongside it, I've shipped a full Java desktop application with role-based access control, and an Arduino + ML system that cut water usage on simulated irrigation cycles by over a third.</p>
+        <p>I also spent time as an AI/ML intern at Kodacy, working on NLP, computer vision, and recommendation-system pipelines for real client datasets. I'm Microsoft Azure certified and currently looking for software developer and full-stack roles where I can keep building things end to end.</p>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-cell"><span class="num">92%+</span><span class="label">Sign detection accuracy</span></div>
+        <div class="stat-cell"><span class="num">&lt;200ms</span><span class="label">Real-time inference latency</span></div>
+        <div class="stat-cell"><span class="num">35%</span><span class="label">Water usage reduction</span></div>
+        <div class="stat-cell"><span class="num">1</span><span class="label">Published paper — IJARBEST</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+
+    <div class="project-card">
+      <div class="project-motif">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="15" cy="45" r="3" fill="#52E3D9"/>
+          <circle cx="30" cy="30" r="3.4" fill="#F2B33D"/>
+          <circle cx="45" cy="15" r="3" fill="#52E3D9"/>
+          <line x1="15" y1="45" x2="30" y2="30" stroke="#52E3D9" stroke-width="1" opacity="0.5"/>
+          <line x1="30" y1="30" x2="45" y2="15" stroke="#52E3D9" stroke-width="1" opacity="0.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="project-top">
+          <h3 class="project-title">Real-Time Multilingual Sign Language Detection System</h3>
+          <span class="project-badge">Published — IJARBEST 2023</span>
+        </div>
+        <div class="project-stack">Python · TensorFlow/Keras · MediaPipe · OpenCV · LSTM+CNN · Flask</div>
+        <p class="project-desc">A browser-accessible sign language interpreter for regional Indian languages. Hand landmarks captured via MediaPipe feed a trained LSTM+CNN model that classifies gestures in real time, with a lightweight Flask interface displaying multilingual text output from a live webcam feed.</p>
+        <div class="project-stats">
+          <div>92%+ <span>Classification accuracy</span></div>
+          <div>&lt;200ms <span>Inference latency</span></div>
+          <div>5,000+ <span>Labelled gesture samples</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-motif">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 40 L15 25 L22 35 L30 15 L38 32 L45 20 L55 30" stroke="#52E3D9" stroke-width="2" fill="none"/>
+          <circle cx="30" cy="15" r="2.6" fill="#F2B33D"/>
+        </svg>
+      </div>
+      <div>
+        <div class="project-top">
+          <h3 class="project-title">Arduino-Based Smart Irrigation System</h3>
+        </div>
+        <div class="project-stack">Python · scikit-learn · Arduino UNO · C · Serial Communication</div>
+        <p class="project-desc">An end-to-end IoT and machine learning pipeline that automates agricultural irrigation. Soil moisture readings are streamed from an Arduino UNO over serial to a Random Forest model, which drives pump relay control — validated across varying soil types and weather conditions.</p>
+        <div class="project-stats">
+          <div>89% <span>Model prediction accuracy</span></div>
+          <div>~35% <span>Water usage reduction</span></div>
+          <div>90% <span>Less manual intervention</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-motif">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="40" height="40" rx="2" fill="none" stroke="#52E3D9" stroke-width="1.4"/>
+          <line x1="10" y1="24" x2="50" y2="24" stroke="#52E3D9" stroke-width="1" opacity="0.6"/>
+          <line x1="10" y1="38" x2="50" y2="38" stroke="#52E3D9" stroke-width="1" opacity="0.6"/>
+          <line x1="30" y1="10" x2="30" y2="50" stroke="#F2B33D" stroke-width="1" opacity="0.7"/>
+        </svg>
+      </div>
+      <div>
+        <div class="project-top">
+          <h3 class="project-title">Travel Management System</h3>
+        </div>
+        <div class="project-stack">Java · Java Swing · MySQL · JDBC · Role-Based Access Control</div>
+        <p class="project-desc">A full Java desktop application handling end-to-end travel booking — packages, customer records, and reservations — on a normalised MySQL schema. Separate admin and user roles secure booking data, with JDBC keeping the Swing GUI and database in sync in real time.</p>
+        <div class="project-stats">
+          <div>6+ <span>Relational tables</span></div>
+          <div>~40% <span>Faster data entry</span></div>
+          <div>100+ <span>Simulated booking records</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="tag-row">
+          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript (ES6+)</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Backend &amp; Data</h4>
+        <div class="tag-row">
+          <span class="tag">Java (OOP, JDBC)</span><span class="tag">MySQL</span><span class="tag">REST concepts</span><span class="tag">CRUD architecture</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>AI / ML</h4>
+        <div class="tag-row">
+          <span class="tag">TensorFlow/Keras</span><span class="tag">scikit-learn</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">LSTM</span><span class="tag">CNN</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>IoT &amp; Hardware</h4>
+        <div class="tag-row">
+          <span class="tag">Arduino UNO</span><span class="tag">Embedded C</span><span class="tag">Soil sensors</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Cloud &amp; Tools</h4>
+        <div class="tag-row">
+          <span class="tag">Microsoft Azure</span><span class="tag">Git</span><span class="tag">VS Code</span><span class="tag">Java Swing</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Frontend</h4>
+        <div class="tag-row">
+          <span class="tag">Responsive Design</span><span class="tag">UI/UX Principles</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">Kodacy<br>AI/ML Internship</div>
+      <div>
+        <div class="exp-role">Artificial Intelligence &amp; Machine Learning Intern</div>
+        <ul class="exp-list">
+          <li>Designed, trained, and deployed ML models for real-world client datasets spanning NLP and computer vision use cases.</li>
+          <li>Preprocessed and cleaned large-scale datasets (10,000+ records) — handling missing values, normalisation, and feature engineering.</li>
+          <li>Built and evaluated predictive analytics pipelines using Python and scikit-learn, and documented performance metrics for the team.</li>
+          <li>Contributed to a recommendation system prototype using collaborative filtering to improve output relevance.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Certifications &amp; Education</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <h4>Microsoft Certified: Azure Fundamentals</h4>
+        <p>AZ-900</p>
+      </div>
+      <div class="cert-card">
+        <h4>Microsoft Certified: Azure Data Fundamentals</h4>
+        <p>DP-900</p>
+      </div>
+      <div class="cert-card">
+        <h4>Published Research — IJARBEST International Conference</h4>
+        <p>March 2023 · <a href="https://ijarbest.com/journal/V9i8/2322" target="_blank" rel="noopener">Read the paper</a></p>
+      </div>
+      <div class="cert-card">
+        <h4>B.Tech, Computer Science &amp; Engineering</h4>
+        <p>Karunya Institute of Technology and Sciences · Graduated May 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p class="sub">Open to software developer and full-stack roles — happy to talk about any of the projects above in more depth.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:antolarkin@karunya.edu.in">Email me →</a>
+      <a class="btn btn-ghost" href="tel:+916381565217">+91 63815 65217</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/antolarkinx" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="footer-meta">English · Tamil</div>
+  </div>
+</footer>
+
+</body>
+</html>
